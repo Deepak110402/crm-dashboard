@@ -1,0 +1,30 @@
+:root { --bg:#f4f6fb; --card:#fff; --ink:#1c2333; --muted:#6b7385; --line:#e4e8f0; --brand:#3d5afe; }
+* { box-sizing: border-box; }
+body { margin:0; font:15px/1.5 system-ui, sans-serif; background:var(--bg); color:var(--ink); }
+main { max-width:1000px; margin:0 auto; padding:24px 16px; }
+h1 { font-size:22px; margin:0; }
+header { display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+header h1 { margin-right:auto; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; margin-top:16px; }
+.login { max-width:360px; margin:10vh auto; display:grid; gap:12px; }
+.login p { margin:0; }
+label { display:grid; gap:4px; }
+input, select { font:inherit; padding:8px 10px; border:1px solid var(--line); border-radius:8px; min-width:0; }
+button { font:inherit; padding:8px 16px; border:0; border-radius:8px; background:var(--brand); color:#fff; cursor:pointer; }
+button:disabled { opacity:.45; cursor:default; }
+button.link { background:none; color:var(--brand); padding:4px 8px; }
+button.danger, .error { color:#c62828; }
+.muted { color:var(--muted); }
+.tiles { display:grid; grid-template-columns:repeat(auto-fit, minmax(160px, 1fr)); gap:12px; }
+.tiles .card { display:grid; }
+.tiles strong { font-size:28px; }
+.editor { display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:8px; }
+.search { width:100%; margin-bottom:8px; }
+.scroll { overflow-x:auto; }
+table { width:100%; border-collapse:collapse; }
+th, td { text-align:left; padding:10px 8px; border-bottom:1px solid var(--line); white-space:nowrap; }
+.actions { text-align:right; }
+.badge { padding:2px 10px; border-radius:99px; font-size:13px; background:#eceff1; }
+.badge[data-status=Lead] { background:#fff3d6; }
+.badge[data-status=Active] { background:#dcf5e3; }
+footer { display:flex; justify-content:center; gap:12px; align-items:center; margin-top:8px; }

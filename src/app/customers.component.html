@@ -1,0 +1,58 @@
+<header>
+  <h1>CRM Dashboard</h1>
+  <span class="muted">{{ crm.session()?.email }} · {{ crm.session()?.role }}</span>
+  <button class="link" (click)="crm.session.set(null)">Sign out</button>
+</header>
+
+@if (summary(); as s) {
+  <section class="tiles">
+    <div class="card"><span class="muted">Customers</span><strong>{{ s.total }}</strong></div>
+    <div class="card"><span class="muted">Leads</span><strong>{{ s.leads }}</strong></div>
+    <div class="card"><span class="muted">Active</span><strong>{{ s.active }}</strong></div>
+    <div class="card"><span class="muted">Inactive</span><strong>{{ s.inactive }}</strong></div>
+  </section>
+}
+
+<form class="card editor" [formGroup]="form" (ngSubmit)="save()">
+  <input formControlName="name" placeholder="Name" aria-label="Name">
+  <input formControlName="email" placeholder="Email" aria-label="Email">
+  <input formControlName="phone" placeholder="Phone" aria-label="Phone">
+  <input formControlName="company" placeholder="Company" aria-label="Company">
+  <select formControlName="status" aria-label="Status">
+    <option>Lead</option><option>Active</option><option>Inactive</option>
+  </select>
+  <button [disabled]="form.invalid">{{ editing() ? 'Update' : 'Add customer' }}</button>
+  @if (editing()) { <button type="button" class="link" (click)="cancel()">Cancel</button> }
+</form>
+@if (error()) { <p class="error">{{ error() }}</p> }
+
+<section class="card">
+  <input class="search" type="search" placeholder="Search name, email or company" aria-label="Search"
+         (input)="find($any($event.target).value)">
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Name</th><th>Company</th><th>Email</th><th>Status</th><th></th></tr></thead>
+      <tbody>
+        @for (c of customers(); track c.id) {
+          <tr>
+            <td>{{ c.name }}</td>
+            <td>{{ c.company }}</td>
+            <td>{{ c.email }}</td>
+            <td><span class="badge" [attr.data-status]="c.status">{{ c.status }}</span></td>
+            <td class="actions">
+              <button class="link" (click)="edit(c)">Edit</button>
+              @if (crm.session()?.role === 'Admin') { <button class="link danger" (click)="remove(c)">Delete</button> }
+            </td>
+          </tr>
+        } @empty {
+          <tr><td colspan="5" class="muted">No customers found.</td></tr>
+        }
+      </tbody>
+    </table>
+  </div>
+  <footer>
+    <button class="link" [disabled]="page() === 1" (click)="go(-1)">Previous</button>
+    <span class="muted">Page {{ page() }} of {{ pages() }}</span>
+    <button class="link" [disabled]="page() >= pages()" (click)="go(1)">Next</button>
+  </footer>
+</section>
