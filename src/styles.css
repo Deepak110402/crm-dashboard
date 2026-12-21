@@ -28,3 +28,27 @@ th, td { text-align:left; padding:10px 8px; border-bottom:1px solid var(--line);
 .badge[data-status=Lead] { background:#fff3d6; }
 .badge[data-status=Active] { background:#dcf5e3; }
 footer { display:flex; justify-content:center; gap:12px; align-items:center; margin-top:8px; }
+
+nav { display:flex; gap:4px; flex-wrap:wrap; margin-top:12px; border-bottom:1px solid var(--line); }
+nav a { padding:8px 14px; color:var(--muted); text-decoration:none; border-bottom:2px solid transparent; }
+nav a.active { color:var(--brand); border-bottom-color:var(--brand); }
+h2 { font-size:18px; margin:20px 0 0; }
+h3 { font-size:15px; margin:0 0 8px; }
+ul.plain { list-style:none; padding:0; margin:0; display:grid; gap:6px; }
+a { color:var(--brand); }
+nav a { text-decoration:none; }
+.toolbar { display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin-bottom:8px; }
+.toolbar .search { flex:1; min-width:180px; margin:0; }
+label.inline { display:flex; flex-direction:row; align-items:center; gap:6px; }
+.num { text-align:right; }
+.row { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+.spacer { flex:1; }
+.tabs { display:flex; gap:8px; margin-top:12px; }
+.tabs button { background:#e4e8f0; color:var(--muted); }
+.tabs button.active { background:var(--brand); color:#fff; }
+progress { width:100%; height:8px; margin-top:10px; accent-color:var(--brand); }
+.badge[data-status=Low], .badge[data-status=Overdue] { background:#fde0e0; color:#a32121; }
+.badge[data-status=Ok], .badge[data-status=Received], .badge[data-status=Shipped] { background:#dcf5e3; }
+.badge[data-status=InProgress], .badge[data-status=Picking], .badge[data-status=Expected] { background:#fff3d6; }
+.badge[data-status=Packed] { background:#dde6ff; }
+ul.plain .muted, ul.plain .badge { margin-left:8px; }

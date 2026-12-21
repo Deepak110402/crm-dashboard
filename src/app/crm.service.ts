@@ -24,6 +24,8 @@ export class CrmService {
   private http = inject(HttpClient);
   // Kept in memory only: a refresh signs the user out.
   readonly session = signal<Session | null>(null);
+  /** True when the user chose to try the warehouse pages without signing in to the API. */
+  readonly demo = signal(false);
 
   login(email: string, password: string) {
     return this.http.post<Session>(`${API}/auth/login`, { email, password })

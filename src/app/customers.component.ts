@@ -26,7 +26,7 @@ export class CustomersComponent implements OnInit {
     status: ['Lead' as Status],
   });
 
-  ngOnInit() { this.load(); }
+  ngOnInit() { if (this.crm.session()) this.load(); }
 
   load() {
     this.crm.list(this.search, this.page()).subscribe({

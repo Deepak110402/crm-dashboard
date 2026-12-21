@@ -1,9 +1,6 @@
-<header>
-  <h1>CRM Dashboard</h1>
-  <span class="muted">{{ crm.session()?.email }} · {{ crm.session()?.role }}</span>
-  <button class="link" (click)="crm.session.set(null)">Sign out</button>
-</header>
-
+@if (!crm.session()) {
+  <p class="card muted">Customers come from the CRM API. Leave demo mode and sign in to see them.</p>
+} @else {
 @if (summary(); as s) {
   <section class="tiles">
     <div class="card"><span class="muted">Customers</span><strong>{{ s.total }}</strong></div>
@@ -56,3 +53,5 @@
     <button class="link" [disabled]="page() >= pages()" (click)="go(1)">Next</button>
   </footer>
 </section>
+
+}
