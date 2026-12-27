@@ -1,0 +1,20 @@
+:host { --scene:#4a1fd1; position:fixed; inset:0; z-index:2; overflow:auto; display:grid; padding:24px 16px; background:var(--scene); transition:background-color .7s; }
+:host([data-step=email]) { --scene:#0a55c9; }
+:host([data-step=password]) { --scene:#a5126f; }
+
+form { position:relative; margin:auto; width:100%; max-width:420px; display:grid; gap:16px; padding:36px 32px 24px; background:#fff; border-radius:20px; box-shadow:0 12px 0 #1d114766; animation:land .6s cubic-bezier(.3, 1.5, .5, 1); }
+form.failed { animation:bump .4s; }
+h1 { font-size:34px; line-height:1.1; color:var(--scene); transition:color .7s; }
+p { margin:0; }
+.muted { font-size:18px; font-weight:600; }
+label { gap:6px; }
+input { padding:12px 14px; }
+input.ng-valid { border-color:#0b8a76; background:#e3faf5; }
+form button { padding:14px 16px; }
+button.pending { opacity:1; cursor:progress; }
+form button.link { padding:8px; }
+
+@keyframes land { from { transform:translateY(-60px) rotate(-3deg); opacity:0; } }
+@keyframes bump { 25% { transform:translateX(-10px); } 50% { transform:translateX(8px); } 75% { transform:translateX(-4px); } }
+@media (max-width:480px) { form { padding:28px 22px 18px; } h1 { font-size:27px; } }
+@media (prefers-reduced-motion:reduce) { :host, :host * { animation:none !important; transition:none !important; } }

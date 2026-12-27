@@ -1,0 +1,15 @@
+<app-belts [speed]="speed()" />
+
+<form [class.failed]="error()" [formGroup]="form" (ngSubmit)="submit()">
+  <h1>CRM Dashboard</h1>
+  <p class="muted">Sign in</p>
+  <label>Email
+    <input formControlName="email" type="email" autocomplete="username" (focus)="step.set('email')">
+  </label>
+  <label>Password
+    <input formControlName="password" type="password" autocomplete="current-password" (focus)="step.set('password')">
+  </label>
+  @if (error()) { <p class="error" role="alert">{{ error() }}</p> }
+  <button [disabled]="form.invalid || pending()" [class.pending]="pending()">{{ pending() ? 'Signing in…' : 'Sign in' }}</button>
+  <button type="button" class="link" (click)="tryDemo()">Try the warehouse pages in demo mode</button>
+</form>
