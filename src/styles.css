@@ -2,19 +2,22 @@
 @font-face { font-family:Unbounded; src:url('./app/unbounded-latin.woff2') format('woff2'); font-weight:200 900; font-display:swap; }
 
 :root { --ink:#1d1147; --muted:#5a5278; --line:#e6e2f3; --scene:#4a1fd1; }
-/* Each page has its own color. */
-app-root:has(app-overview) { --scene:#0a55c9; }
-app-root:has(app-items) { --scene:#a5126f; }
-app-root:has(app-receiving) { --scene:#066b5c; }
-app-root:has(app-shipping) { --scene:#a34105; }
+/* Each module has its own color. */
+app-root[data-module=sales] { --scene:#a5126f; }
+app-root[data-module=purchase] { --scene:#066b5c; }
+app-root[data-module=invoice] { --scene:#a34105; }
+app-root[data-module=inventory] { --scene:#0a55c9; }
+app-root[data-module=manufacturing] { --scene:#9b1c31; }
+app-root[data-module=master] { --scene:#334155; }
 
 * { box-sizing: border-box; }
 body { margin:0; font:15px/1.5 system-ui, sans-serif; color:var(--ink); }
 app-root { display:block; min-height:100vh; background:var(--scene); transition:background-color .7s; }
-main { max-width:1000px; margin:0 auto; padding:24px 16px 48px; }
+main { max-width:1180px; margin:0 auto; padding:24px 16px 48px; }
 /* Keep page content above the belts. */
 main > header, main > nav, router-outlet ~ * { position:relative; z-index:1; }
 router-outlet ~ * { display:block; }
+router-outlet ~ * app-messages { display:block; }
 h1, h2 { font-family:Unbounded, system-ui, sans-serif; font-weight:800; letter-spacing:-.02em; }
 h1 { font-size:22px; margin:0; }
 header { display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
@@ -41,7 +44,7 @@ p.error { position:relative; padding:10px 14px; border-radius:10px; background:#
 .tiles .card:nth-child(4) { background:#9ddcff; }
 .tiles .card:hover { transform:translateY(-4px) rotate(-1deg); }
 .tiles .muted { color:var(--ink); }
-.tiles strong { font:800 28px/1.4 Unbounded, system-ui, sans-serif; }
+.tiles strong { font:800 clamp(19px, 5vw, 28px)/1.4 Unbounded, system-ui, sans-serif; }
 .tiles strong.error { justify-self:start; padding:0 10px; border-radius:8px; background:#fff; }
 .editor { display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:10px; }
 .search { width:100%; margin-bottom:8px; }
@@ -72,13 +75,26 @@ label.inline { display:flex; flex-direction:row; align-items:center; gap:6px; }
 .tabs { display:flex; gap:8px; margin-top:16px; }
 .tabs button { background:#fff; color:var(--ink); }
 .tabs button.active { background:#ffc71f; }
-/* Text and links that sit straight on the colored background. */
-app-receiving > p.muted, app-shipping > p.muted { display:table; padding:8px 16px; background:#fff; border-radius:10px; font-weight:600; }
-app-overview > p .link { background:#fff; padding:8px 16px; margin-top:8px; }
 progress { width:100%; height:8px; margin-top:10px; accent-color:var(--scene); }
 .badge[data-status=Low], .badge[data-status=Overdue] { background:#fde0e0; color:#a32121; }
 .badge[data-status=Ok], .badge[data-status=Received], .badge[data-status=Shipped] { background:#dcf5e3; }
 .badge[data-status=InProgress], .badge[data-status=Picking], .badge[data-status=Expected] { background:#fff3d6; }
 .badge[data-status=Packed] { background:#dde6ff; }
 ul.plain .muted, ul.plain .badge { margin-left:8px; }
+nav.sub { margin-top:14px; padding:6px; box-shadow:0 5px 0 #1d114766; }
+nav.sub a { padding:5px 12px; font-size:14px; }
+nav.sub a.active { background:#ffc71f; color:var(--ink); }
+.line { align-items:flex-end; margin-top:10px; }
+.line .grow { flex:1; min-width:220px; }
+.line input[type=number] { width:120px; }
+.buttons { margin-top:12px; align-items:center; }
+.editor > .buttons, .editor > label.inline { align-self:end; margin:0 0 6px; }
+.editor select, .editor input:not([type=checkbox]) { width:100%; }
+td input[type=number] { width:100px; }
+td { vertical-align:top; }
+p.saved { padding:10px 14px; border-radius:10px; background:#dcf5e3; color:#0d5c31; font-weight:600; }
+.badge[data-status=Open], .badge[data-status=Unpaid] { background:#dde6ff; }
+.badge[data-status=Partial] { background:#fff3d6; }
+.badge[data-status=Completed], .badge[data-status=Posted], .badge[data-status=Paid] { background:#dcf5e3; }
+.badge[data-status=Cancelled] { background:#eceff1; color:var(--muted); }
 @media (prefers-reduced-motion:reduce) { *, *::before, *::after { transition:none !important; } }

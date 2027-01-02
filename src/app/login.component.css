@@ -12,7 +12,6 @@ input { padding:12px 14px; }
 input.ng-valid { border-color:#0b8a76; background:#e3faf5; }
 form button { padding:14px 16px; }
 button.pending { opacity:1; cursor:progress; }
-form button.link { padding:8px; }
 
 @keyframes land { from { transform:translateY(-60px) rotate(-3deg); opacity:0; } }
 @keyframes bump { 25% { transform:translateX(-10px); } 50% { transform:translateX(8px); } 75% { transform:translateX(-4px); } }

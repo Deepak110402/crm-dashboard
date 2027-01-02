@@ -24,8 +24,6 @@ export class CrmService {
   private http = inject(HttpClient);
   // Kept in memory only: a refresh signs the user out.
   readonly session = signal<Session | null>(null);
-  /** True when the user chose to try the warehouse pages without signing in to the API. */
-  readonly demo = signal(false);
 
   login(email: string, password: string) {
     return this.http.post<Session>(`${API}/auth/login`, { email, password })
@@ -52,6 +50,10 @@ export class CrmService {
 }
 
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
-  const token = inject(CrmService).session()?.token;
-  return next(token ? req.clone({ setHeaders: { Authorization: `Bearer ${token}` } }) : req);
+  const crm = inject(CrmService);
+  const token = crm.session()?.token;
+  return next(token ? req.clone({ setHeaders: { Authorization: `Bearer ${token}` } }) : req).pipe(
+    // A rejected token means the sign-in has expired: go back to the login page.
+    tap({ error: e => { if (token && e.status === 401) crm.session.set(null); } }),
+  );
 };

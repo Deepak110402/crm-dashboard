@@ -27,8 +27,6 @@ export class LoginComponent {
   /** Belts speed up when the form is ready, rush while signing in and crawl after an error. */
   speed = computed(() => this.pending() ? 7 : this.error() ? 0.25 : this.status() === 'VALID' ? 2.2 : 1);
 
-  tryDemo() { this.crm.demo.set(true); }
-
   submit() {
     if (this.pending()) return;
     const { email, password } = this.form.getRawValue();

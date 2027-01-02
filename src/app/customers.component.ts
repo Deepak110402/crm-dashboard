@@ -26,7 +26,7 @@ export class CustomersComponent implements OnInit {
     status: ['Lead' as Status],
   });
 
-  ngOnInit() { if (this.crm.session()) this.load(); }
+  ngOnInit() { this.load(); }
 
   load() {
     this.crm.list(this.search, this.page()).subscribe({
@@ -57,7 +57,7 @@ export class CustomersComponent implements OnInit {
     if (!confirm(`Delete ${c.name}?`)) return;
     this.crm.remove(c.id).subscribe({
       next: () => this.load(),
-      error: () => this.error.set('Could not delete.'),
+      error: e => this.error.set(e.error?.detail ?? 'Could not delete.'),
     });
   }
 }
