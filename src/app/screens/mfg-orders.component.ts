@@ -3,6 +3,7 @@ import { FormsModule } from '@angular/forms';
 import { BomLine, Item, Location, MfgOrder, Stock } from '../api';
 import { day, isOpen } from '../helpers';
 import { MessagesComponent } from '../messages.component';
+import { mfgReport, openReport } from '../report';
 import { Screen } from '../screen';
 
 @Component({
@@ -55,6 +56,7 @@ import { Screen } from '../screen';
               <td class="num">{{ o.scrapQuantity }}</td><td>{{ o.sourceLocation.code }} to {{ o.outputLocation.code }}</td><td>{{ o.dueDate }}</td>
               <td><span class="badge" [attr.data-status]="o.status">{{ o.status }}</span></td>
               <td class="actions">
+                <button type="button" class="link" (click)="print(o)">Print</button>
                 @if (o.status === 'Open') { <button class="link" (click)="edit(o)">Edit</button> }
                 @if (open(o)) { <button class="link danger" (click)="cancel(o)">{{ o.status === 'Open' ? 'Cancel' : 'Close' }}</button> }
               </td>
@@ -101,6 +103,9 @@ export class MfgOrdersComponent extends Screen {
     const body = { ...this.form, date: this.form.date || null, dueDate: this.form.dueDate || null };
     const request = this.id ? this.api.put<MfgOrder>(`mfg/orders/${this.id}`, body) : this.api.post<MfgOrder>('mfg/orders', body);
     this.run(request, o => `${o.number} saved.`, () => { this.clear(); this.refresh(); });
+  }
+  print(o: MfgOrder) {
+    openReport(mfgReport(o)).catch(() => this.fail(`Could not make the PDF for ${o.number}.`));
   }
   cancel(o: MfgOrder) {
     if (!confirm(`${o.status === 'Open' ? 'Cancel' : 'Close'} ${o.number}?`)) return;

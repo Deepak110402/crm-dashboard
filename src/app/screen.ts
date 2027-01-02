@@ -19,6 +19,8 @@ export abstract class Screen {
     });
   }
 
+  protected fail(message: string) { this.error = message; this.changes.markForCheck(); }
+
   /** For saves: blocks a double click and shows what happened. */
   protected run<T>(request: Observable<T>, message: string | ((value: T) => string), then: (value: T) => void) {
     if (this.busy) return;

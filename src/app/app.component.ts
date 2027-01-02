@@ -1,4 +1,4 @@
-import { Component, computed, inject } from '@angular/core';
+import { ChangeDetectorRef, Component, computed, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { filter, map } from 'rxjs';
@@ -18,6 +18,7 @@ import { MODULES } from './modules';
         <header class="card">
           <h1>CRM Dashboard</h1>
           <span class="muted">{{ session.email }} · {{ session.role }}</span>
+          <button class="link" (click)="refresh()" title="Load the latest records, including ones saved from the scanner app">Refresh</button>
           <button class="link" (click)="signOut()">Sign out</button>
         </header>
         <nav aria-label="Main">
@@ -28,7 +29,7 @@ import { MODULES } from './modules';
             @for (s of current()!.screens; track s[0]) { <a [routerLink]="['/', current()!.path, s[0]]" routerLinkActive="active">{{ s[1] }}</a> }
           </nav>
         }
-        <router-outlet />
+        @if (showing) { <router-outlet /> }
       } @else {
         <app-login />
       }
@@ -41,6 +42,16 @@ export class AppComponent {
   readonly modules = MODULES;
   private url = toSignal(this.router.events.pipe(filter(e => e instanceof NavigationEnd), map(() => this.router.url)), { initialValue: this.router.url });
   current = computed(() => this.modules.find(m => m.path === this.url().split('/')[1]?.split('?')[0]));
+
+  showing = true;
+  private changes = inject(ChangeDetectorRef);
+
+  /** Builds the open screen again, so it loads its records afresh. */
+  refresh() {
+    this.showing = false;
+    this.changes.detectChanges();
+    this.showing = true;
+  }
 
   signOut() { this.crm.session.set(null); }
 }

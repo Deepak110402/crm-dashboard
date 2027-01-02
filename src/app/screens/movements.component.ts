@@ -4,6 +4,7 @@ import { ActivatedRoute } from '@angular/router';
 import { Location, Movement, Order, OrderLine, Side, Stock } from '../api';
 import { day, isOpen, partnerName } from '../helpers';
 import { MessagesComponent } from '../messages.component';
+import { movementReport, openReport } from '../report';
 import { Screen } from '../screen';
 
 interface Draft { line: OrderLine; locationId: number; quantity: number; }
@@ -56,7 +57,7 @@ interface Draft { line: OrderLine; locationId: number; quantity: number; }
               <td>{{ m.number }}</td><td>{{ m.order.number }}</td><td>{{ name(m.order) }}</td><td>{{ m.date }}</td>
               <td>@for (l of m.lines; track l.id) { <div>{{ l.orderLine.item.sku }} at {{ l.location.code }}: {{ l.doneQuantity }} / {{ l.quantity }}</div> }</td>
               <td><span class="badge" [attr.data-status]="m.status">{{ m.status }}</span></td>
-              <td class="actions">@if (open(m)) { <button class="link danger" (click)="cancel(m)">Cancel rest</button> }</td>
+              <td class="actions"><button type="button" class="link" (click)="print(m)">Print</button> @if (open(m)) { <button class="link danger" (click)="cancel(m)">Cancel rest</button> }</td>
             </tr>
           } @empty { <tr><td colspan="7" class="muted">Nothing yet.</td></tr> }
         </tbody>
@@ -108,6 +109,9 @@ export class MovementsComponent extends Screen {
       lines: chosen.map(d => ({ orderLineId: d.line.id, locationId: d.locationId, quantity: d.quantity })),
     };
     this.run(this.api.post<Movement>(`${this.side}/movements`, body), m => `${m.number} created.`, () => { this.pick(0); this.notes = ''; this.refresh(); });
+  }
+  print(m: Movement) {
+    openReport(movementReport(m, this.sales)).catch(() => this.fail(`Could not make the PDF for ${m.number}.`));
   }
   cancel(m: Movement) {
     if (!confirm(`Cancel what is left on ${m.number}?`)) return;
