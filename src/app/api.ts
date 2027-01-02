@@ -30,7 +30,6 @@ export class Api {
   put<T>(path: string, body: unknown) { return this.http.put<T>(`${API}/${path}`, body); }
 }
 
-/** The API explains a refused change in `detail`; anything else means it could not be reached or understood. */
 export function errorText(e: HttpErrorResponse): string {
   if (e.status === 0) return 'Cannot reach the API. Is it running on http://localhost:5000?';
   return e.error?.detail ?? 'The request failed. Check the values and try again.';

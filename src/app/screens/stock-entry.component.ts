@@ -5,7 +5,6 @@ import { Item, Location, Stock } from '../api';
 import { MessagesComponent } from '../messages.component';
 import { Screen } from '../screen';
 
-/** Stock in and stock out, for movements that do not come from an order. */
 @Component({
   selector: 'app-stock-entry',
   imports: [FormsModule, MessagesComponent],

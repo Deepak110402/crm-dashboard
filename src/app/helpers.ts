@@ -1,6 +1,5 @@
 import { Order } from './api';
 
-/** Today as YYYY-MM-DD in local time, moved by a number of days. */
 export function day(offset = 0, now = new Date()): string {
   const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + offset);
   return [d.getFullYear(), String(d.getMonth() + 1).padStart(2, '0'), String(d.getDate()).padStart(2, '0')].join('-');

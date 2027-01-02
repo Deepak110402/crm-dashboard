@@ -7,7 +7,6 @@ import { day, partnerName } from '../helpers';
 import { MessagesComponent } from '../messages.component';
 import { Screen } from '../screen';
 
-/** Sales invoices and purchase invoices, made from results that have not been invoiced. */
 @Component({
   selector: 'app-invoices',
   imports: [FormsModule, DecimalPipe, MessagesComponent],

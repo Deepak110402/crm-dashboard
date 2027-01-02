@@ -6,7 +6,6 @@ import { day, isOpen, partnerName } from '../helpers';
 import { MessagesComponent } from '../messages.component';
 import { Screen } from '../screen';
 
-/** Shipping results (sales) and receiving actuals (purchase). Saving one changes stock. */
 @Component({
   selector: 'app-results',
   imports: [FormsModule, MessagesComponent],

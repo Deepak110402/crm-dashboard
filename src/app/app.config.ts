@@ -7,7 +7,7 @@ import { authInterceptor } from './crm.service';
 export const appConfig: ApplicationConfig = {
   providers: [
     provideZoneChangeDetection({ eventCoalescing: true }),
-    // Hash URLs keep deep links working on any static host without server rewrites.
+    // hash urls so no rewrite rules are needed
     provideRouter(routes, withHashLocation()),
     provideHttpClient(withInterceptors([authInterceptor])),
   ],

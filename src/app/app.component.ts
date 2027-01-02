@@ -18,7 +18,7 @@ import { MODULES } from './modules';
         <header class="card">
           <h1>CRM Dashboard</h1>
           <span class="muted">{{ session.email }} · {{ session.role }}</span>
-          <button class="link" (click)="refresh()" title="Load the latest records, including ones saved from the scanner app">Refresh</button>
+          <button class="link" (click)="refresh()">Refresh</button>
           <button class="link" (click)="signOut()">Sign out</button>
         </header>
         <nav aria-label="Main">
@@ -46,7 +46,6 @@ export class AppComponent {
   showing = true;
   private changes = inject(ChangeDetectorRef);
 
-  /** Builds the open screen again, so it loads its records afresh. */
   refresh() {
     this.showing = false;
     this.changes.detectChanges();

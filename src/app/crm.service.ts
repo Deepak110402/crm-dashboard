@@ -22,7 +22,7 @@ export interface Summary { total: number; leads: number; active: number; inactiv
 @Injectable({ providedIn: 'root' })
 export class CrmService {
   private http = inject(HttpClient);
-  // Kept in memory only: a refresh signs the user out.
+  // token is not stored, page refresh logs out
   readonly session = signal<Session | null>(null);
 
   login(email: string, password: string) {
@@ -53,7 +53,6 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
   const crm = inject(CrmService);
   const token = crm.session()?.token;
   return next(token ? req.clone({ setHeaders: { Authorization: `Bearer ${token}` } }) : req).pipe(
-    // A rejected token means the sign-in has expired: go back to the login page.
     tap({ error: e => { if (token && e.status === 401) crm.session.set(null); } }),
   );
 };

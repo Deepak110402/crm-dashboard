@@ -9,7 +9,6 @@ import { Screen } from '../screen';
 
 interface Line { itemId: number; quantity: number; unitPrice: number; }
 
-/** Customer orders (sales) and purchase orders (purchase). */
 @Component({
   selector: 'app-orders',
   imports: [FormsModule, DecimalPipe, MessagesComponent],

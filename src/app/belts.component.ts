@@ -2,7 +2,6 @@ import { Component, ElementRef, effect, input, viewChildren } from '@angular/cor
 
 const DEPTH = 24;
 
-/** A parcel on the belt: the front face is w by h, the other faces are worked out from it. */
 function parcel(w: number, h: number, color: string, mark: 'tape' | 'label' | 'band') {
   return {
     w, h, color, mark,
@@ -28,7 +27,6 @@ const LANES = [
     parcel(128, 104, CREAM, 'tape'), parcel(88, 60, YELLOW, 'label'), parcel(150, 68, TEAL, 'tape'), parcel(72, 84, ORANGE, 'tape') ] },
 ];
 
-/** The moving conveyor belts behind every page. */
 @Component({
   selector: 'app-belts',
   templateUrl: './belts.component.html',
@@ -44,7 +42,7 @@ export class BeltsComponent {
   constructor() {
     effect(() => {
       const speed = this.speed();
-      // Changing the playback rate keeps each belt where it is; changing the CSS duration would make it jump.
+      // playbackRate instead of animation-duration, otherwise the belt jumps
       this.tracks().forEach(t => t.nativeElement.getAnimations().forEach(a => a.updatePlaybackRate(speed)));
     });
   }

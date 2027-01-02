@@ -3,7 +3,6 @@ import { ChangeDetectorRef, Directive, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 import { Api, errorText } from './api';
 
-/** What every screen needs: the API, an error line, a success line and one way to run a request. */
 @Directive()
 export abstract class Screen {
   protected api = inject(Api);
@@ -21,7 +20,6 @@ export abstract class Screen {
 
   protected fail(message: string) { this.error = message; this.changes.markForCheck(); }
 
-  /** For saves: blocks a double click and shows what happened. */
   protected run<T>(request: Observable<T>, message: string | ((value: T) => string), then: (value: T) => void) {
     if (this.busy) return;
     this.busy = true;

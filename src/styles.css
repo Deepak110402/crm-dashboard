@@ -1,8 +1,7 @@
-/* Unbounded by the Unbounded Project Authors, SIL Open Font License 1.1 */
+/* Unbounded font, SIL OFL 1.1 */
 @font-face { font-family:Unbounded; src:url('./app/unbounded-latin.woff2') format('woff2'); font-weight:200 900; font-display:swap; }
 
 :root { --ink:#1d1147; --muted:#5a5278; --line:#e6e2f3; --scene:#4a1fd1; }
-/* Each module has its own color. */
 app-root[data-module=sales] { --scene:#a5126f; }
 app-root[data-module=purchase] { --scene:#066b5c; }
 app-root[data-module=invoice] { --scene:#a34105; }
@@ -14,7 +13,6 @@ app-root[data-module=master] { --scene:#334155; }
 body { margin:0; font:15px/1.5 system-ui, sans-serif; color:var(--ink); }
 app-root { display:block; min-height:100vh; background:var(--scene); transition:background-color .7s; }
 main { max-width:1180px; margin:0 auto; padding:24px 16px 48px; }
-/* Keep page content above the belts. */
 main > header, main > nav, router-outlet ~ * { position:relative; z-index:1; }
 router-outlet ~ * { display:block; }
 router-outlet ~ * app-messages { display:block; }

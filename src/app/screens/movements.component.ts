@@ -9,7 +9,6 @@ import { Screen } from '../screen';
 
 interface Draft { line: OrderLine; locationId: number; quantity: number; }
 
-/** Shipping orders (sales) and receiving orders (purchase), made from an open order. */
 @Component({
   selector: 'app-movements',
   imports: [FormsModule, MessagesComponent],
@@ -95,7 +94,6 @@ export class MovementsComponent extends Screen {
   pick(id: number) {
     this.orderId = id;
     const lines = this.orders.find(o => o.id === id)?.lines.filter(l => l.quantity > l.plannedQuantity) ?? [];
-    // Suggest the place that already holds the most of the item.
     this.draft = lines.map(line => ({
       line, quantity: line.quantity - line.plannedQuantity,
       locationId: this.stock.filter(s => s.itemId === line.itemId).sort((a, b) => b.quantity - a.quantity)[0]?.locationId ?? 0,

@@ -34,7 +34,6 @@ export const MASTERS: Record<'items' | 'locations' | 'suppliers', MasterConfig> 
 
 type Row = Record<string, any>;
 
-/** One screen for the simple master tables; the fields come from MASTERS. */
 @Component({
   selector: 'app-masters',
   imports: [FormsModule, MessagesComponent],

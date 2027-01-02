@@ -1,7 +1,7 @@
 @for (lane of lanes; track $index) {
   <div class="lane" [style.--belt]="lane.belt">
     <div #track class="track" [style.animation-duration.s]="lane.seconds" [class.reverse]="lane.reverse">
-      <!-- Two identical sets, so the loop has no visible seam. -->
+      <!-- drawn twice so the loop has no gap -->
       @for (set of [0, 1]; track set) {
         <div class="set">
           @for (p of lane.parcels; track $index) {

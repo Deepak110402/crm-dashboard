@@ -1,4 +1,3 @@
-/** The menu: each module and its screens. Routes are /module/screen. */
 export const MODULES = [
   { path: 'home', name: 'Home', screens: [] },
   { path: 'sales', name: 'Sales', screens: [['orders', 'Customer order'], ['movements', 'Shipping order'], ['results', 'Shipping result']] },

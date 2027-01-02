@@ -1,12 +1,10 @@
 import { Movement, MfgOrder } from './api';
 import { partnerName } from './helpers';
 
-/** One printable warehouse document. The scanner app reads the QR code, which holds "CRM:" plus the number. */
 export interface Report {
   title: string;
   number: string;
   facts: [string, string][];
-  /** Column headings with their widths in millimetres (182 in total). */
   columns: [string, number][];
   rows: string[][];
 }
@@ -48,7 +46,7 @@ export function mfgReport(o: MfgOrder): Report {
 }
 
 export async function buildPdf(report: Report) {
-  // Loaded on first use so the screens stay quick to open.
+  // lazy load, jspdf is big
   const [{ jsPDF }, QR] = await Promise.all([import('jspdf'), import('qrcode')]);
   const toDataURL = QR.toDataURL ?? (QR as unknown as { default: typeof QR }).default.toDataURL;
   const pdf = new jsPDF({ unit: 'mm', format: 'a4' });
@@ -98,7 +96,7 @@ export async function buildPdf(report: Report) {
   return pdf;
 }
 
-/** Opens the PDF in a new tab. The tab is opened at once so the browser does not block it as a pop-up. */
+// open the tab first or the popup blocker stops it
 export async function openReport(report: Report) {
   const tab = window.open('', '_blank');
   try {

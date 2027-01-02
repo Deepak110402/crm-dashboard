@@ -78,7 +78,6 @@ interface Overview {
 })
 export class OverviewComponent extends Screen {
   o?: Overview;
-  /** The tones match the colors of each module. */
   work(o: Overview) {
     return [
       { count: o.salesOrdersOpen, label: 'Customer orders', area: 'Sales', tone: '#a5126f', link: '/sales/orders' },

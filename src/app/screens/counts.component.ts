@@ -84,7 +84,6 @@ export class CountsComponent extends Screen {
   save(c: Count) { this.run(this.api.put(`inventory/counts/${c.id}`, this.lines(c)), `${c.number} saved.`, () => this.refresh()); }
   post(c: Count) {
     if (!confirm(`Change stock to the counted quantities for ${c.number}?`)) return;
-    // Save what is on screen, then post it.
     const request = this.api.put(`inventory/counts/${c.id}`, this.lines(c))
       .pipe(switchMap(() => this.api.post(`inventory/counts/${c.id}/post`)));
     this.run(request, `${c.number} posted and stock updated.`, () => this.refresh());
